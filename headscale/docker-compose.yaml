@@ -1,0 +1,21 @@
+services:
+  headscale:
+    image: docker.io/headscale/headscale:latest
+    container_name: headscale
+    command: serve
+    restart: unless-stopped
+    ports:
+      - 8082:8080
+      - 9090:9090
+    volumes:
+      - ./config:/etc/headscale
+      - ./lib:/var/lib/headscale
+
+  headscale-ui:
+    container_name: headscale-ui
+    image: ghcr.io/gurucomputing/headscale-ui:latest
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+        - 9080:80
+        - 9443:443

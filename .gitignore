@@ -1,0 +1,4 @@
+nginx_proxy_manager/data
+headscale/data
+headscale/config
+headscale/lib/
